@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bespoke Builders — Custom Craftsmanship, Built Personally</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        charcoal: '#2a2a27',
+        stone: '#8a8070',
+        taupe: '#c4b9a8',
+        cream: '#f5f2ed',
+        brass: '#b5923a',
+        parchment: '#ede8e0',
+      },
+      fontFamily: {
+        display: ['Cormorant Garamond', 'serif'],
+        body: ['Jost', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<style>
+  body { font-family: 'Jost', sans-serif; background: #f5f2ed; color: #2a2a27; }
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .brass-line { background: linear-gradient(90deg, transparent, #b5923a, transparent); height: 1px; }
+  .hero-bg {
+    background-image: linear-gradient(to bottom, rgba(42,42,39,0.72) 0%, rgba(42,42,39,0.55) 60%, rgba(42,42,39,0.85) 100%),
+      url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=80');
+    background-size: cover; background-position: center;
+  }
+  .texture { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b5923a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { animation: fadeUp 0.9s ease forwards; }
+  .fade-up-2 { animation: fadeUp 0.9s 0.2s ease both; }
+  .fade-up-3 { animation: fadeUp 0.9s 0.4s ease both; }
+  .fade-up-4 { animation: fadeUp 0.9s 0.6s ease both; }
+  input, textarea { outline: none; }
+  input:focus, textarea:focus { border-color: #b5923a !important; }
+  nav a { letter-spacing: 0.12em; }
+</style>
+</head>
+<body class="antialiased">
+ 
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 bg-charcoal/95 backdrop-blur-sm">
+  <a href="#" class="font-display text-xl text-cream tracking-widest uppercase">Bespoke <span class="text-brass">Builders</span></a>
+  <div class="hidden md:flex gap-8 text-xs text-taupe uppercase tracking-widest font-body font-light">
+    <a href="#services" class="hover:text-brass transition-colors">Services</a>
+    <a href="#about" class="hover:text-brass transition-colors">About</a>
+    <a href="#process" class="hover:text-brass transition-colors">Process</a>
+    <a href="#contact" class="hover:text-brass transition-colors">Contact</a>
+  </div>
+  <a href="tel:+15551234567" class="text-xs text-brass font-body font-light tracking-widest uppercase border border-brass/40 px-4 py-2 hover:bg-brass hover:text-charcoal transition-all hidden sm:block">(555) 123-4567</a>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero-bg min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20">
+  <div class="max-w-3xl mx-auto">
+    <p class="fade-up text-brass text-xs font-body uppercase tracking-[0.3em] mb-6">Est. 2020 · Pella, IA</p>
+    <h1 class="fade-up-2 font-display text-5xl md:text-7xl text-cream font-light leading-tight mb-6">
+      Custom Craftsmanship,<br/><em class="text-brass not-italic">Built Personally.</em>
+    </h1>
+    <p class="fade-up-3 font-body font-light text-taupe text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+      From intimate remodels to full custom homes — every project receives the same exacting attention and direct owner involvement.
+    </p>
+    <div class="fade-up-4 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#contact" class="bg-brass text-charcoal font-body text-xs uppercase tracking-widest px-8 py-4 hover:bg-brass/90 transition-colors font-medium">Start a Conversation</a>
+      <a href="#services" class="border border-cream/40 text-cream font-body text-xs uppercase tracking-widest px-8 py-4 hover:border-brass hover:text-brass transition-colors font-light">View Services</a>
+    </div>
+  </div>
+  <div class="absolute bottom-10 animate-bounce text-taupe/50 text-xs font-body tracking-widest uppercase">↓ Scroll</div>
+</section>
+ 
+<!-- TRUST STRIP -->
+<section class="bg-charcoal py-8 px-6">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    {[['Custom Homes','Built from first sketch to final finish'],['Remodels & Renos','Kitchens, baths, whole-home updates'],['High-End Finishes','Millwork, tile, stone & premium materials'],['Owner On-Site','You work directly with me, always']].map(([t,d])=>`
+    <div class="border-l border-brass/25 pl-5 text-left">
+      <div class="font-display text-cream text-lg mb-1">${t}</div>
+      <div class="font-body font-light text-stone text-xs leading-relaxed">${d}</div>
+    </div>`).join('')}
+  </div>
+</section>
+<script>
+document.querySelector('section:nth-of-type(2) .grid').innerHTML =
+  [['Custom Homes','Built from first sketch to final finish'],['Remodels & Renos','Kitchens, baths, whole-home updates'],['High-End Finishes','Millwork, tile, stone & premium materials'],['Owner On-Site','You work directly with me, always']]
+  .map(([t,d])=>`<div class="border-l border-brass/30 pl-5 text-left"><p class="font-display text-cream text-lg mb-1">${t}</p><p class="font-body font-light text-stone text-xs leading-relaxed">${d}</p></div>`).join('');
+</script>
+ 
+<!-- SERVICES -->
+<section id="services" class="texture bg-cream py-28 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-brass text-xs font-body uppercase tracking-[0.3em] mb-4">What I Build</p>
+      <h2 class="font-display text-4xl md:text-5xl text-charcoal font-light">Services</h2>
+      <div class="brass-line w-24 mx-auto mt-5"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8" id="services-grid"></div>
+  </div>
+</section>
+<script>
+const services = [
+  {
+    icon: '⬡',
+    title: 'Custom Home Builders',
+    desc: 'Start with an empty lot and end with exactly the home you envisioned. I work closely with your architect or can recommend trusted local partners. Every detail — from foundation to crown molding — is managed personally.'
+  },
+  {
+    icon: '◻',
+    title: 'Whole-Home Renovations',
+    desc: 'Transform an existing home into the space you deserve. Structural changes, open-concept conversions, additions, and complete interior redesigns handled with care and minimal disruption to your daily life.'
+  },
+  {
+    icon: '◈',
+    title: 'Kitchen & Bath Remodels',
+    desc: 'The heart of your home deserves world-class execution. Custom cabinetry, stone countertops, artisan tile, and precise plumbing and electrical coordination — completed on schedule and on budget.'
+  },
+  {
+    icon: '◇',
+    title: 'High-End Finishes & Millwork',
+    desc: 'Coffered ceilings, wainscoting, built-ins, custom trim packages, and bespoke shelving. The finishing details that separate a good home from a remarkable one — sourced, crafted, and installed with precision.'
+  }
+];
+document.getElementById('services-grid').innerHTML = services.map(s => `
+  <div class="bg-parchment p-8 border border-taupe/20 hover:border-brass/40 transition-colors group">
+    <span class="text-brass text-2xl mb-5 block">${s.icon}</span>
+    <h3 class="font-display text-2xl text-charcoal mb-3 group-hover:text-brass transition-colors">${s.title}</h3>
+    <div class="brass-line w-10 mb-4"></div>
+    <p class="font-body font-light text-stone text-sm leading-relaxed">${s.desc}</p>
+  </div>`).join('');
+</script>
+ 
+<!-- ABOUT -->
+<section id="about" class="bg-charcoal py-28 px-6">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <div>
+      <p class="text-brass text-xs font-body uppercase tracking-[0.3em] mb-4">The Builder</p>
+      <h2 class="font-display text-4xl md:text-5xl text-cream font-light leading-tight mb-6">One Builder.<br/>Your Project.<br/><em class="text-brass">Complete Focus.</em></h2>
+      <div class="brass-line w-16 mb-8"></div>
+      <div class="space-y-4 font-body font-light text-taupe text-sm leading-relaxed">
+        <p>I'm Timothy Bespoken — the owner, estimator, project manager, and lead builder of Bespoke Builders. When you hire me, you get me. Not a sales team, not a rotating crew of subcontractors you've never met. Me.</p>
+        <p>I founded Bespoke Builders on a simple belief: that exceptional craftsmanship and honest communication aren't luxuries — they're the minimum standard every client deserves. With over 15 years of experience across custom builds and high-end remodels in the Pella area, I've built my reputation one project at a time.</p>
+        <p>I keep my project load intentionally small so that every client receives my full attention. I return every call. I show up every day. I take pride in every cut, every joint, and every finish.</p>
+      </div>
+      <a href="#contact" class="inline-block mt-8 text-xs font-body uppercase tracking-widest text-brass border border-brass/40 px-6 py-3 hover:bg-brass hover:text-charcoal transition-all">Let's Talk About Your Project</a>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80" class="w-full h-48 object-cover" alt="Craftsmanship detail"/>
+      <img src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=400&q=80" class="w-full h-48 object-cover mt-8" alt="Custom home"/>
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" class="w-full h-48 object-cover" alt="Kitchen remodel"/>
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" class="w-full h-48 object-cover mt-8" alt="Fine millwork"/>
+    </div>
+  </div>
+</section>
+ 
+<!-- FEATURED WORK -->
+<section class="texture bg-cream py-28 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-brass text-xs font-body uppercase tracking-[0.3em] mb-4">Craftsmanship in Detail</p>
+      <h2 class="font-display text-4xl md:text-5xl text-charcoal font-light">Featured Work</h2>
+      <div class="brass-line w-24 mx-auto mt-5"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6" id="projects-grid"></div>
+  </div>
+</section>
+<script>
+const projects = [
+  { img: 'images/hardatwork.jpg', tag:'Remodel Projects', title:'Clean Jobsite', desc:'We properly store and transport all jobsite materials before the job and after!' },
+  { img:'images/everythingtocode.jpg', tag:'Everything To Code', title:'You Paid for the Wire, Its Yours!', desc:'Only the highest of standards. Our projects meet or exceed all government codes and regulations' },
+  { img:'images/nighttimeservices.jpg', tag:'Night Time Services', title:'Lightning Storm Roofing', desc:'Night time? Thunder and lightning? Why not put a new roof on your home?' },
+];
+document.getElementById('projects-grid').innerHTML = projects.map(p => `
+  <div class="group overflow-hidden bg-parchment border border-taupe/20 hover:border-brass/40 transition-colors">
+    <div class="overflow-hidden h-52">
+      <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="${p.title}"/>
+    </div>
+    <div class="p-6">
+      <span class="text-brass text-xs font-body uppercase tracking-widest">${p.tag}</span>
+      <h3 class="font-display text-xl text-charcoal mt-2 mb-2">${p.title}</h3>
+      <p class="font-body font-light text-stone text-xs leading-relaxed">${p.desc}</p>
+    </div>
+  </div>`).join('');
+</script>
+ 
+<!-- PROCESS -->
+<section id="process" class="bg-parchment border-t border-taupe/20 py-28 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-brass text-xs font-body uppercase tracking-[0.3em] mb-4">How It Works</p>
+      <h2 class="font-display text-4xl md:text-5xl text-charcoal font-light">From Idea to Completion</h2>
+      <div class="brass-line w-24 mx-auto mt-5"></div>
+    </div>
+    <div class="space-y-0" id="process-steps"></div>
+  </div>
+</section>
+<script>
+const steps = [
+  ['01','Discovery Call','A relaxed, no-pressure phone or in-person conversation about your vision, timeline, and budget. No consultants — just us.'],
+  ['02','Site Visit & Proposal','I visit your property, take notes, ask detailed questions, and deliver a clear written proposal within 5–7 business days.'],
+  ['03','Contract & Planning','We align on scope, schedule, and materials. I handle permit coordination and provide a transparent project timeline.'],
+  ['04','Builders','Work begins with me on-site each day. You receive weekly updates and have my direct number for any questions, always.'],
+  ['05','Final Walkthrough','We walk the finished project together. I don\'t consider a job done until you\'re genuinely delighted with every detail.'],
+];
+document.getElementById('process-steps').innerHTML = steps.map(([n,t,d], i) => `
+  <div class="flex gap-6 md:gap-10 items-start py-8 border-b border-taupe/25 last:border-0">
+    <span class="font-display text-5xl md:text-6xl text-brass/30 font-light leading-none mt-1 min-w-[3rem] text-right">${n}</span>
+    <div>
+      <h3 class="font-display text-2xl text-charcoal mb-2">${t}</h3>
+      <p class="font-body font-light text-stone text-sm leading-relaxed">${d}</p>
+    </div>
+  </div>`).join('');
+</script>
+ 
+<!-- TESTIMONIALS -->
+<section class="bg-charcoal py-28 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-brass text-xs font-body uppercase tracking-[0.3em] mb-4">Client Voices</p>
+      <h2 class="font-display text-4xl md:text-5xl text-cream font-light">What Clients Say</h2>
+      <div class="brass-line w-24 mx-auto mt-5"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6" id="testimonials-grid"></div>
+  </div>
+</section>
+<script>
+const testimonials = [
+  { quote: 'Timothy transformed our outdated ranch into a home we never want to leave. His attention to detail is unlike anything I\'ve experienced — he noticed things we hadn\'t even thought to mention.', name: 'Jennifer & Tom R.', project: 'Whole-Home Renovation, Pella' },
+  { quote: 'From our first call to the final walkthrough, the communication was flawless. We always knew exactly where things stood. The kitchen is beyond what we imagined.', name: 'David K.', project: 'Custom Kitchen Remodel, Galesburg' },
+  { quote: 'We interviewed four contractors. Timothy was the only one who actually listened. He built us exactly the home we described, on time and to the penny. Truly remarkable.', name: 'Sarah & Paul M.', project: 'Custom New Build, Reasnor' },
+];
+document.getElementById('testimonials-grid').innerHTML = testimonials.map(t => `
+  <div class="bg-charcoal border border-taupe/20 p-8 hover:border-brass/30 transition-colors">
+    <span class="text-brass text-4xl font-display leading-none block mb-4">"</span>
+    <p class="font-body font-light text-taupe text-sm leading-relaxed mb-6 italic">${t.quote}</p>
+    <div class="brass-line w-8 mb-4"></div>
+    <p class="font-body font-medium text-cream text-xs tracking-wide">${t.name}</p>
+    <p class="font-body font-light text-stone text-xs mt-1">${t.project}</p>
+  </div>`).join('');
+</script>
+ 
+<!-- CONTACT -->
+<section id="contact" class="texture bg-cream py-28 px-6">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16">
+    <div>
+      <p class="text-brass text-xs font-body uppercase tracking-[0.3em] mb-4">Get In Touch</p>
+      <h2 class="font-display text-4xl md:text-5xl text-charcoal font-light leading-tight mb-6">Let's Build<br/>Something<br/><em class="text-brass">Remarkable.</em></h2>
+      <div class="brass-line w-16 mb-8"></div>
+      <div class="space-y-5 font-body font-light text-sm text-stone" id="contact-details"></div>
+    </div>
+    <div class="bg-parchment border border-taupe/20 p-8">
+      <h3 class="font-display text-2xl text-charcoal mb-6">Send an Inquiry</h3>
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div><label class="text-xs font-body uppercase tracking-widest text-stone block mb-2">Name</label><input type="text" placeholder="Your name" class="w-full bg-cream border border-taupe/40 px-4 py-3 text-sm font-body font-light text-charcoal transition-colors"/></div>
+          <div><label class="text-xs font-body uppercase tracking-widest text-stone block mb-2">Phone</label><input type="tel" placeholder="(555) 000-0000" class="w-full bg-cream border border-taupe/40 px-4 py-3 text-sm font-body font-light text-charcoal transition-colors"/></div>
+        </div>
+        <div><label class="text-xs font-body uppercase tracking-widest text-stone block mb-2">Email</label><input type="email" placeholder="your@email.com" class="w-full bg-cream border border-taupe/40 px-4 py-3 text-sm font-body font-light text-charcoal transition-colors"/></div>
+        <div><label class="text-xs font-body uppercase tracking-widest text-stone block mb-2">Project Type</label>
+          <select class="w-full bg-cream border border-taupe/40 px-4 py-3 text-sm font-body font-light text-charcoal focus:border-brass transition-colors appearance-none">
+            <option>Custom Home Build</option><option>Whole-Home Renovation</option><option>Kitchen / Bath Remodel</option><option>Additions & Other</option>
+          </select>
+        </div>
+        <div><label class="text-xs font-body uppercase tracking-widest text-stone block mb-2">Tell Me About Your Project</label><textarea rows="4" placeholder="Share as much or as little as you'd like..." class="w-full bg-cream border border-taupe/40 px-4 py-3 text-sm font-body font-light text-charcoal resize-none transition-colors"></textarea></div>
+        <button class="w-full bg-brass text-charcoal font-body text-xs uppercase tracking-widest py-4 hover:bg-brass/90 transition-colors font-medium">Send Inquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+const contactItems = [
+  ['📞','Phone','<a href="tel:+15551234567" class="text-brass hover:underline">(555) 123-4567</a>','Direct line to Timothy'],
+  ['✉','Email','<a href="mailto:hello@bespokeBuilders.com" class="text-brass hover:underline">hello@bespokeBuilders.com</a>','Responses within 24 hours'],
+  ['📍','Service Area','Pella, Galesburg, South of Galesburg a little ways,<br/>Bussey & Harvey','Local builder, local roots'],
+  ['🕐','Hours','Monday – Friday, 7am – 6pm','Available by phone most Saturdays'],
+];
+document.getElementById('contact-details').innerHTML = contactItems.map(([icon,label,val,note]) => `
+  <div class="flex items-start gap-4">
+    <span class="text-brass text-lg mt-0.5">${icon}</span>
+    <div>
+      <p class="text-xs font-body uppercase tracking-widest text-stone mb-1">${label}</p>
+      <p class="text-charcoal font-light text-sm">${val}</p>
+      <p class="text-stone font-light text-xs mt-0.5">${note}</p>
+    </div>
+  </div>`).join('');
+</script>
+ 
+<!-- FOOTER -->
+<footer class="bg-charcoal border-t border-taupe/15 py-10 px-6">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <p class="font-display text-cream text-xl tracking-widest uppercase">Bespoke <span class="text-brass">Builders</span></p>
+      <p class="font-body font-light text-stone text-xs mt-1 tracking-wider">Custom Craftsmanship, Built Personally · Pella, IA</p>
+    </div>
+    <div class="flex gap-6 text-xs font-body font-light text-stone uppercase tracking-widest">
+      <a href="#services" class="hover:text-brass transition-colors">Services</a>
+      <a href="#about" class="hover:text-brass transition-colors">About</a>
+      <a href="#process" class="hover:text-brass transition-colors">Process</a>
+      <a href="#contact" class="hover:text-brass transition-colors">Contact</a>
+    </div>
+    <p class="font-body font-light text-stone/50 text-xs">© 2025 Bespoke Builders. All rights reserved.</p>
+  </div>
+</footer>
+ 
+<!-- Smooth scroll -->
+<script>document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});}));</script>
+</body>
+</html>
